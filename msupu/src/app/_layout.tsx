@@ -13,11 +13,8 @@ function Root() {
   useEffect(() => {
     if (status !== 'loading') SplashScreen.hideAsync().catch(() => {});
   }, [status]);
-  return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg }, animation: 'slide_from_right' }}>
-      <Stack.Screen name="flow" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
-    </Stack>
-  );
+  if (status === 'loading') return null; // native splash stays up until the wallet is loaded
+  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg }, animation: 'slide_from_right' }} />;
 }
 
 export default function RootLayout() {

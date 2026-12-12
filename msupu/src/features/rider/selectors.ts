@@ -1,5 +1,5 @@
 import type { Trip, World } from '@/data/types';
-import { isoDay } from '@/lib/format';
+import { isoDay, localDay } from '@/lib/format';
 
 export function riderActiveTrip(w: World): Trip | undefined {
   return w.trips.find((t) => t.riderId === 'me' && (t.status === 'accepted' || t.status === 'picked_up'));
@@ -19,7 +19,7 @@ export function earningsByDay(w: World) {
   }
   for (const tx of w.txs) {
     if (tx.role !== 'rider' || tx.type !== 'trip_earning') continue;
-    const slot = days.find((d) => d.day === tx.createdAt.slice(0, 10));
+    const slot = days.find((d) => d.day === localDay(tx.createdAt));
     if (slot) {
       slot.total += tx.amount;
       slot.trips += 1;

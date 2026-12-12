@@ -14,7 +14,7 @@ export function EarningsBars({ days, lang }: { days: { day: string; total: numbe
         <View key={d.day} style={styles.col}>
           <Text style={styles.val}>{d.total ? Math.round(d.total) : ''}</Text>
           <View style={[styles.bar, { height: 8 + (d.total / max) * 90, backgroundColor: i === days.length - 1 ? colors.mpesaGreen : colors.pay + '99' }]} />
-          <Text style={styles.lbl}>{DOW[lang][new Date(d.day).getDay()]}</Text>
+          <Text style={styles.lbl}>{DOW[lang][new Date(`${d.day}T12:00:00`).getDay()]}</Text>
         </View>
       ))}
     </View>

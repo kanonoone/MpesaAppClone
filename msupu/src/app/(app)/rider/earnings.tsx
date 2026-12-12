@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 import { useI18n } from '@/i18n';
-import { ksh } from '@/lib/format';
+import { ksh, localDay } from '@/lib/format';
 import { useWorld } from '@/store/AppStore';
 import { earningsByDay } from '@/features/rider/selectors';
 import { Screen } from '@/components/Screen';
@@ -17,7 +17,7 @@ export default function Earnings() {
   const [range, setRange] = useState<'day' | 'week'>('day');
   const { days, today, week } = earningsByDay(w);
   const cur = range === 'day' ? today : week;
-  const list = w.txs.filter((x) => x.role === 'rider' && x.type === 'trip_earning' && (range === 'week' || x.createdAt.slice(0, 10) === today.day));
+  const list = w.txs.filter((x) => x.role === 'rider' && x.type === 'trip_earning' && (range === 'week' || localDay(x.createdAt) === today.day));
   return (
     <Screen title={t('rider.earnings')}>
       <Segmented value={range} onChange={setRange} options={[{ value: 'day', label: t('common.today') }, { value: 'week', label: t('common.week') }]} />

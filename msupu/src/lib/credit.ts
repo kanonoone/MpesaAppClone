@@ -1,3 +1,4 @@
+import { isoDay } from '@/lib/format';
 import type { World, Role } from '@/data/types';
 
 export type TrustLevel = 'Bronze' | 'Silver' | 'Gold' | 'Platinum';
@@ -46,7 +47,7 @@ export function improvementTips(world: World, role: Role): TipKey[] {
     if (world.loans.some((l) => l.borrowerId === 'me' && l.status === 'approved')) tips.push('tips.repayOnTime');
     if (!myTx.some((t) => t.type === 'sha_contribution' && Date.parse(t.createdAt) > Date.now() - 30 * 864e5))
       tips.push('tips.payShaMonthly');
-    if (world.doses.some((d) => !d.givenDate && d.scheduledDate < new Date().toISOString().slice(0, 10)))
+    if (world.doses.some((d) => !d.givenDate && d.scheduledDate < isoDay()))
       tips.push('tips.completeVaccines');
   } else if (role === 'rider') {
     if (myTx.filter((t) => t.type === 'trip_earning' && Date.parse(t.createdAt) > weekAgo).length < 5)

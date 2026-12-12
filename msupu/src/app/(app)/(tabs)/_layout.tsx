@@ -1,5 +1,5 @@
 import React from 'react';
-import { Redirect, Tabs } from 'expo-router';
+import { Tabs } from 'expo-router';
 import { useApp } from '@/store/AppStore';
 import { useI18n } from '@/i18n';
 import { Icon, IconName } from '@/components/Icon';
@@ -7,10 +7,9 @@ import { colors } from '@/theme';
 
 /** M-Pesa style bottom bar: Home, Transact, Services, Grow (Vaxichamp for mothers), Profile. */
 export default function TabsLayout() {
-  const { status, world, unlocked } = useApp();
+  const { world } = useApp();
   const { t } = useI18n();
-  if (status !== 'ready' || !world?.profile.role || !world.profile.pinHash || !unlocked) return <Redirect href="/" />;
-  const isMother = world.profile.role === 'mother';
+  const isMother = world?.profile.role === 'mother';
 
   const icon = (name: IconName, focusedName: IconName) =>
     function TabIcon({ focused, color }: { focused: boolean; color: unknown }) {

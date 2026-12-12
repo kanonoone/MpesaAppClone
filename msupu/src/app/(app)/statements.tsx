@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
 import { useI18n } from '@/i18n';
-import { ksh, shortDate } from '@/lib/format';
+import { ksh, localDay, shortDate } from '@/lib/format';
 import { useApp, useWorld } from '@/store/AppStore';
 import { Screen } from '@/components/Screen';
 import { Card, Empty, Segmented } from '@/components/ui';
@@ -30,7 +30,7 @@ export default function Statements() {
   const groups = useMemo(() => {
     const m = new Map<string, typeof txs>();
     for (const x of txs) {
-      const k = x.createdAt.slice(0, 10);
+      const k = localDay(x.createdAt);
       m.set(k, [...(m.get(k) ?? []), x]);
     }
     return [...m.entries()];
@@ -68,7 +68,7 @@ export default function Statements() {
       {groups.length === 0 ? <Empty text={t('home.noTx')} /> : null}
       {groups.map(([day, list]) => (
         <View key={day}>
-          <Text style={[type.small, { fontWeight: '800', marginVertical: 6 }]}>{shortDate(day, lang)}</Text>
+          <Text style={[type.small, { fontWeight: '800', marginVertical: 6 }]}>{shortDate(`${day}T12:00:00`, lang)}</Text>
           <Card style={{ paddingVertical: 4 }}>
             {list.map((x) => <TxRow key={x.id} tx={x} />)}
           </Card>

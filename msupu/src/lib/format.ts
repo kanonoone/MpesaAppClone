@@ -29,12 +29,19 @@ export function dateTime(iso: string, lang: Lang = 'en'): string {
   return `${shortDate(iso, lang)}, ${h12}:${m} ${h < 12 ? 'AM' : 'PM'}`;
 }
 
+/** Local calendar day as YYYY-MM-DD (not UTC, so Kenyan mornings bucket correctly). */
 export function isoDay(d: Date = new Date()): string {
-  return d.toISOString().slice(0, 10);
+  const m = (d.getMonth() + 1).toString().padStart(2, '0');
+  const day = d.getDate().toString().padStart(2, '0');
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
+export function localDay(iso: string): string {
+  return isoDay(new Date(iso));
 }
 
 export function addDays(iso: string, days: number): string {
-  const d = new Date(iso);
+  const d = new Date(iso.length === 10 ? `${iso}T12:00:00` : iso);
   d.setDate(d.getDate() + days);
   return isoDay(d);
 }

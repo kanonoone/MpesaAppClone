@@ -11,7 +11,7 @@ import { Badge, Card, ListItem } from '@/components/ui';
 import { LangToggle } from '@/components/LangToggle';
 import { colors } from '@/theme';
 
-const logo = require('../../../assets/logo.png');
+const logo = require('../../../../assets/logo.png');
 
 function confirm(title: string, onYes: () => void) {
   if (Platform.OS === 'web') {

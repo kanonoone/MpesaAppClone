@@ -20,7 +20,7 @@ export function seedWorld(profile: Pick<Profile, 'phone'> & Partial<Profile>): W
     direction: Tx['direction'],
     title: string,
     counterparty?: string,
-  ): Tx => ({ id: `seed_${role}_${days}_${type}_${amount}`, role, type, amount, direction, title, counterparty, ref: receiptRef(), createdAt: ago(days, 2 + (amount % 7)) });
+  ): Tx => ({ id: `seed_${role}_${days}_${type}_${amount}`, role, type, amount, direction, title, counterparty, ref: receiptRef(), createdAt: ago(days, days === 0 ? 0.3 + (amount % 5) * 0.1 : 2 + (amount % 7)) });
 
   const txs: Tx[] = [
     // Mother / caregiver
