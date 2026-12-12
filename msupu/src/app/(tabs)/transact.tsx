@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '@/store/AppStore';
-import { ComingNext } from '@/features/placeholder';
+import { HCTransact } from '@/features/hc/HCTransact';
 import { RiderTransact } from '@/features/rider/RiderTransact';
 import { MotherTransact } from '@/features/mother/MotherTransact';
 
@@ -11,7 +11,9 @@ export default function TransactTab() {
       return <MotherTransact />;
     case 'rider':
       return <RiderTransact />;
+    case 'health_centre':
+      return <HCTransact />;
     default:
-      return <ComingNext />;
+      return null;
   }
 }

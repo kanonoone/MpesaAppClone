@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '@/store/AppStore';
-import { ComingNext } from '@/features/placeholder';
+import { HCGrow } from '@/features/hc/HCGrow';
 import { RiderGrow } from '@/features/rider/RiderGrow';
 import { Vaxichamp } from '@/features/mother/Vaxichamp';
 
@@ -11,7 +11,9 @@ export default function GrowTab() {
       return <Vaxichamp />;
     case 'rider':
       return <RiderGrow />;
+    case 'health_centre':
+      return <HCGrow />;
     default:
-      return <ComingNext />;
+      return null;
   }
 }
