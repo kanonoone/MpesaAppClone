@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "M-SUPU",
+    "slug": "msupu",
+    "scheme": "msupu",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "primaryColor": "#15a36a",
+    "description": "M-SUPU \u2014 Health-Savings Sacco for the last mile. Micro-savings become a credit identity so distance and cost never stop a mother's safe birth.",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.msupu.app"
+    },
+    "android": {
+      "package": "com.msupu.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#2BA632"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#0f3d2e"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "eas": {}
+    }
+  }
+}
