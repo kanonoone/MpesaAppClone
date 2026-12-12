@@ -130,6 +130,6 @@ msupu/
 - **M-Pesa Daraja**: `payments.stkPush()` and `b2cPayout()` are simulated. Next, implement the Supabase Edge Functions `mpesa-stk-push` and `mpesa-b2c` (sandbox first), along with their callback handlers.
 - **Supabase mode** is implemented (auth via phone OTP, load, and syncing every command to its tables) but **has not yet been run against a live project**. The client can still write its own `wallets` row (an MVP shortcut). Move balance changes into RPCs before launch.
 - PIN is hashed on the device (FNV-1a). Replace it with server-side bcrypt/argon2 verification.
-- Realtime updates (new trip requests for riders, loan status for mothers) are not wired yet. Pull-to-refresh or reopening the screen reloads the data.
+- Realtime updates (new trip requests for riders, loan status for mothers) are not wired yet. Reopening the app reloads the data from Supabase.
 - Donor, CHV, M-Ghala and Admin wallets from the prototype are shown as "Soon".
 - Holding member funds requires a SACCO/CBK-licensed partner.

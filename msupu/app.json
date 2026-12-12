@@ -8,7 +8,7 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "primaryColor": "#15a36a",
-    "description": "M-SUPU \u2014 Health-Savings Sacco for the last mile. Micro-savings become a credit identity so distance and cost never stop a mother's safe birth.",
+    "description": "M-SUPU — Health-Savings Sacco for the last mile. Micro-savings become a credit identity so distance and cost never stop a mother's safe birth.",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.msupu.app"
@@ -36,7 +36,8 @@
           "resizeMode": "contain",
           "backgroundColor": "#0f3d2e"
         }
-      ]
+      ],
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": false
